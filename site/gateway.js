@@ -105,7 +105,7 @@ async function connect() {
       next.href = result.url;
       show("up", "Connection established", holdSuccess ? "The destination is ready to open." : "Redirecting you to the site.");
       if (!holdSuccess) {
-        await wait(reduced.matches ? 1200 : 1700);
+        await wait(1000);
         location.replace(result.url);
       }
     } else if (result.status === "missing") {
