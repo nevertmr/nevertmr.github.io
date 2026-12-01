@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="monitor" content="{{MONITOR}}" />
+    <title>Home server connection</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/assets/gateway.css" />
+    <script defer src="/assets/gateway.js"></script>
+  </head>
+  <body>
+    <main data-state="checking">
+      <header>
+        <div class="signal" aria-hidden="true">
+          <svg
+            viewBox="0 0 144 144"
+            fill="none"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <g class="result">
+              <circle cx="72" cy="72" r="38" />
+              <g class="pending-dots" fill="currentColor" stroke="none">
+                <circle cx="55" cy="72" r="4.5" />
+                <circle cx="72" cy="72" r="4.5" />
+                <circle cx="89" cy="72" r="4.5" />
+              </g>
+              <path class="check" pathLength="1" d="m55 72 12 12 24-25" />
+              <path class="break" d="M72 56v21m0 10v1" />
+            </g>
+          </svg>
+        </div>
+        <div class="copy" role="status" aria-live="polite" aria-atomic="true">
+          <h1>Checking connection</h1>
+          <p id="detail">Checking the route to the origin server.</p>
+        </div>
+      </header>
+      <ol class="stages" aria-label="Connection path">
+        <li id="page" data-state="waiting">
+          <i aria-hidden="true"></i>
+          <strong>GitHub Pages</strong><span class="status">Waiting</span>
+          <p class="note">Opening the shared link.</p>
+        </li>
+        <li id="edge" data-state="waiting">
+          <i aria-hidden="true"></i>
+          <strong>Reverse proxy server</strong><span class="status">Waiting</span>
+          <p class="note">Waiting to check the HTTPS endpoint.</p>
+        </li>
+        <li id="home" data-state="waiting">
+          <i aria-hidden="true"></i>
+          <strong>Origin server</strong><span class="status">Waiting</span>
+          <p class="note">Next in the connection path.</p>
+        </li>
+      </ol>
+      <div class="actions">
+        <button id="retry" type="button" hidden>Try again</button>
+        <a id="continue" hidden>Continue to site <span aria-hidden="true">→</span></a>
+        <noscript>Enable JavaScript to check this connection.</noscript>
+      </div>
+    </main>
+  </body>
+</html>

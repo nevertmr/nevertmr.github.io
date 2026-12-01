@@ -1,0 +1,24 @@
+name: Daily external health check
+on:
+  schedule:
+    - cron: '17 0 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: daily-health
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/daily.mjs
+        env:
+          MONITOR_URL: ${{ vars.MONITOR_URL }}
+          ROUTES_JSON: ${{ secrets.ROUTES_JSON }}
+          MONITOR_SECRET: ${{ secrets.MONITOR_SECRET }}

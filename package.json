@@ -1,0 +1,11 @@
+{
+  "name": "nevertmr-home-gateway",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "preview": "node scripts/preview.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "monitor": "node scripts/daily.mjs"
+  }
+}
