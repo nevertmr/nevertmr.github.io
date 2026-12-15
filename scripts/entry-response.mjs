@@ -8,7 +8,8 @@ export function classifyEntry(code, body, proxy) {
 
 export function destinationFor(route) {
   if (typeof route !== "string" || !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(route)) return null;
-  return {url: "https://" + route + ".nevertmr.synology.me/"};
+  // frontDoor is the reverse proxy's own address. It answers even when the site behind it does not.
+  return {url: "https://" + route + ".nevertmr.synology.me/", frontDoor: "https://nevertmr.synology.me/"};
 }
 
 export function pageAvailable(code, body, marker) {

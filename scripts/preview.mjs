@@ -1,6 +1,7 @@
 import http from "node:http";
 import { readFile } from "node:fs/promises";
-import { read, gateway, probe, checkEntry } from "./project.mjs";
+import { read, gateway } from "./project.mjs";
+import { probe, checkEntry } from "./checks.mjs";
 import { destinationFor } from "./entry-response.mjs";
 const port = Number(process.env.PORT || 4187);
 const server = http.createServer(async (req, res) => {
@@ -30,16 +31,12 @@ const server = http.createServer(async (req, res) => {
       );
     }
     if (path === "/__preview/status") {
+      // Same JSON shape as worker/monitor.mjs. demo=... fakes a layer failure; backup=1 adds a placeholder copy.
       const route = url.searchParams.get("route");
-      const id = url.searchParams.get("request");
-      if (
-        !/^[a-z0-9-]{1,64}$/i.test(id || "")
-      )
-        return send(400, "text/plain", "Bad request");
       const service = destinationFor(route);
-      if (!service) return send(200, "text/javascript",
-        "window.gatewayStatus(" + JSON.stringify({request: id, status: "missing"}) + ");");
+      if (!service) return send(200, "application/json", JSON.stringify({ status: "missing" }));
       const demo = url.searchParams.get("demo");
+      if (demo === "monitor-down") return send(503, "application/json", JSON.stringify({ status: "unknown" }));
       let status;
       if (url.searchParams.get("stage") === "entry") {
         status =
@@ -58,19 +55,19 @@ const server = http.createServer(async (req, res) => {
               ? demo
               : await probe(service);
       }
-      const result = { request: id, status };
+      const result = { status };
       if (status === "up") result.url = service.url;
-      return send(
-        200,
-        "text/javascript",
-        "window.gatewayStatus(" + JSON.stringify(result) + ");",
-      );
+      if (["no-response", "unrouted", "down"].includes(status) && url.searchParams.get("backup") === "1")
+        result.backup = "https://backup.example.invalid/";
+      return send(200, "application/json", JSON.stringify(result));
     }
     // Match Pages: every unmatched URL gets the same gateway document with HTTP 404.
     const demo = url.searchParams.get("demo");
-    const endpoint = "/__preview/status" +
-      (["up", "down", "unknown", "edge-down", "unrouted"].includes(demo) ? "?demo=" + demo : "");
-    return send(404, "text/html", await gateway(endpoint));
+    const endpoint = new URL("/__preview/status", "http://localhost");
+    if (["up", "down", "unknown", "edge-down", "unrouted", "monitor-down"].includes(demo))
+      endpoint.searchParams.set("demo", demo);
+    if (url.searchParams.get("backup") === "1") endpoint.searchParams.set("backup", "1");
+    return send(404, "text/html", await gateway(endpoint.pathname + endpoint.search));
   } catch (err) {
     console.error(err.message);
     send(500, "text/plain", "Preview unavailable");

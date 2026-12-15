@@ -75,8 +75,8 @@ p, noscript {
 .pending-dots circle:nth-child(3) { animation-delay: .36s; }
 .break, main:not([data-state="checking"]) .pending-dots,
 main:not([data-state="up"]) .check { display: none; }
-main:is([data-state="down"], [data-state="missing"], [data-state="unknown"]) .break { display: block; }
-main:is([data-state="down"], [data-state="missing"]) .result { color: var(--warning); }
+main:is([data-state="down"], [data-state="missing"], [data-state="unknown"], [data-state="backup"]) .break { display: block; }
+main:is([data-state="down"], [data-state="missing"], [data-state="backup"]) .result { color: var(--warning); }
 main[data-state="unknown"] .result { color: var(--muted); }
 .check { stroke-dasharray: 1; animation: confirm .4s ease-out; }
 .stages {

@@ -1,0 +1,12 @@
+// Connection monitor for the gateway page. Deploy with `npm run worker:deploy`.
+// Per-route settings live in Worker secrets, not in this public repository:
+//   ROUTES   {"about": {"marker": "...", "health": {"path": "/api/news", "arrayKey": "date"}}}
+//   BACKUPS  {"about": "https://..."}  (returned only when a check fails)
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gateway-monitor",
+  "main": "worker/monitor.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false
+}
