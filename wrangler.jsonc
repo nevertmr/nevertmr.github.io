@@ -8,5 +8,9 @@
   "main": "worker/monitor.mjs",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
-  "preview_urls": false
+  "preview_urls": false,
+  // Run checks near Seoul, wherever the visitor enters Cloudflare. The home server's
+  // auto block has caught some shared Cloudflare addresses (Hong Kong), so checks run
+  // there timed out and sent visitors to the backup copy.
+  "placement": { "region": "aws:ap-northeast-2" }
 }
