@@ -126,7 +126,7 @@ async function connect() {
 
   let entry;
   try {
-    [entry] = await Promise.all([requestStatus("entry"), wait(reduced.matches ? 0 : 420)]);
+    [entry] = await Promise.all([requestStatus("entry"), wait(reduced.matches ? 0 : 250)]);
   } catch {
     // The monitor itself did not answer, so asking it again for the next stage would only add a wait.
     setStep("edge", "unknown", "Unverified", "The connection check did not answer.");
@@ -155,7 +155,7 @@ async function connect() {
   setStep("home", "active", "Checking", "Requesting the destination page.");
   let result;
   try {
-    [result] = await Promise.all([requestStatus("service"), wait(reduced.matches ? 0 : 480)]);
+    [result] = await Promise.all([requestStatus("service"), wait(reduced.matches ? 0 : 250)]);
   } catch {
     await monitorFailed();
     return;
@@ -173,7 +173,8 @@ async function connect() {
     next.href = result.url;
     show("up", "Connection established", holdSuccess ? "The destination is ready to open." : "Redirecting you to the site.");
     if (!holdSuccess) {
-      await wait(500);
+      // The longest pause, so the finished check and all three green steps are seen before leaving.
+      await wait(700);
       location.replace(result.url);
     }
   } else if (result.status === "missing") {
